@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POP False Ceiling Work</title>
+
+  <style>
+    :root{
+      --primary:#2563eb;
+      --secondary:#0f172a;
+      --accent:#22c55e;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --text:#0f172a;
+    }
+
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;background:var(--bg);color:var(--text)}
+
+    header{background:linear-gradient(135deg,var(--secondary),var(--primary));color:#fff;padding:25px;text-align:center}
+    header img{height:70px;margin-bottom:10px}
+    header h1{margin:5px 0;font-size:28px}
+
+    nav{background:#fff;padding:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+    nav a{color:var(--secondary);margin:0 18px;text-decoration:none;font-weight:600}
+
+    .container{padding:20px;max-width:1200px;margin:auto}
+
+    #searchBox{width:100%;padding:14px;font-size:16px;margin:20px 0;border-radius:8px;border:1px solid #cbd5e1}
+
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+
+    .item{background:var(--card);border-radius:16px;padding:12px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+
+    .item img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:12px;
+      background:#f1f5f9;
+      cursor:pointer;
+    }
+
+    .item p{margin:10px 0;font-weight:600}
+
+    .item a.order{
+      display:block;
+      background:var(--accent);
+      color:#fff;
+      padding:10px;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      margin-top:6px;
+    }
+
+    .item a.download{
+      background:none;
+      color:var(--primary);
+      font-size:20px;
+      display:inline-block;
+      margin-top:8px;
+      text-decoration:none;
+    }
+
+    .contact{background:var(--card);padding:25px;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.08);margin-top:50px}
+    .contact h2{text-align:center}
+    .contact input,.contact textarea{width:100%;padding:12px;margin:10px 0;font-size:15px;border-radius:8px;border:1px solid #cbd5e1}
+    .contact button{width:100%;background:var(--primary);color:#fff;border:none;padding:14px;font-size:17px;border-radius:10px;cursor:pointer;font-weight:600}
+
+    footer{text-align:center;padding:18px;background:var(--secondary);color:#fff;margin-top:40px}
+
+    /* Lightbox */
+    .lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:9999}
+    .lightbox img{max-width:95%;max-height:85%;border-radius:12px}
+    .lightbox span{position:absolute;top:15px;right:20px;font-size:36px;color:#fff;cursor:pointer}
+  </style>
+</head>
+<body>
+
+<header>
+
+
+  <img src="logo.png" height="200" width="300" alt="Company Logo">
+  <h1>POP & False Ceiling Work</h1>
+  <p>Best PVC Gypsum POP Ceiling Designs</p>
+  <p>📞 <a href="tel:+916307649518" style="color:#fff">+91 6307649518 </a> | 📍 Rajahumandry, A.P.</p>
+  <img src="pvc.png" width="120" alt="pvc sheet">
+  <img src="channel.png" width="120" alt="Gypsum sheet">
+
+  <img src="gypsum.png" width="120" alt="Gypsum sheet">
+</header>
+
+<nav>
+  <a href="#gallery">Designs</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+  <input type="text" id="searchBox" placeholder="Search design code (eg: pop-12)">
+  <div class="gallery" id="gallery"></div>
+
+  <div class="contact" id="contact">
+    <h2>Order / Contact Us</h2>
+    <input type="text" id="cname" placeholder="Your Name">
+    <input type="text" id="cmobile" placeholder="Mobile Number">
+    <textarea id="cmsg" placeholder="Your Requirement"></textarea>
+    <button onclick="sendWhatsApp()">Send on WhatsApp</button>
+  </div>
+</div>
+
+<footer>
+  © 2025 POP False Ceiling Work<br>
+  📞 +91 6307649518 | Rajahumandry, A.P.<br>
+  <small>Developed by Abhishek Prajapati </a> </small>
+
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closePreview()">
+  <span>✖</span>
+  <img id="lightboxImg" src="">
+</div>
+
+<script>
+  const totalPhotos = 193;
+  const phone = "916307649518";
+  const watermarkText = "+91 6307649518";
+  const gallery = document.getElementById("gallery");
+
+  function loadGallery(filter=""){
+    gallery.innerHTML = "";
+    for(let i=1;i<=totalPhotos;i++){
+      const code = `pop-${i}`;
+      if(!code.includes(filter.toLowerCase())) continue;
+
+      const div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = `
+        <img src="images/${code}.jpeg" onclick="openPreview('images/${code}.jpeg')">
+        <p>Design Code: ${code}</p>
+        <a class="order" href="https://wa.me/${phone}?text=Hello,%20Mujhe%20False%20Ceiling%20Design%20${code}%20chahiye" target="_blank">Order on WhatsApp</a>
+       <a class="download" href="#" onclick="downloadWithWatermark(event,'images/${code}.jpeg')">⬇️</a>
+
+      `;
+      gallery.appendChild(div);
+    }
+  }
+
+  function downloadWithWatermark(src){
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = src;
+    img.onload = function(){
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      ctx.drawImage(img,0,0);
+      ctx.font = `${Math.floor(img.width/20)}px Arial`;
+      ctx.fillStyle = "rgba(255,255,255,0.6)";
+      ctx.textAlign = "right";
+      ctx.fillText(watermarkText, img.width - 20, img.height - 30);
+      const link = document.createElement('a');
+      link.download = "watermarked-image.jpeg";
+      link.href = canvas.toDataURL('image/jpeg');
+      link.click();
+    }
+  }
+
+  document.getElementById('searchBox').addEventListener('keyup',function(){
+    loadGallery(this.value.trim().toLowerCase());
+  });
+
+  function openPreview(src){
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').style.display = 'flex';
+  }
+
+  function closePreview(){
+    document.getElementById('lightbox').style.display = 'none';
+  }
+
+  function sendWhatsApp(){
+    const name=document.getElementById('cname').value;
+    const mobile=document.getElementById('cmobile').value;
+    const msg=document.getElementById('cmsg').value;
+    const text=`Hello%0AName:${name}%0AMobile:${mobile}%0AMessage:${msg}`;
+    window.open(`https://wa.me/${phone}?text=${text}`,'_blank');
+  }
+
+  loadGallery();
+</script>
+
+</body>
+</html>
